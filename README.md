@@ -1,10 +1,10 @@
 # AGANTUK — Adjustable 3D Mission Workbench
 
-Interactive 3D concept model of an India-led mothership and a configurable international daughtercraft fleet.
+Interactive 3D concept model of an India-led mothership and a two-probe international daughtercraft formation.
 
 ## Adjustable features
 - Mothership X/Y/Z position and scale.
-- Daughtercraft count (up to 12), per-craft visibility, X/Y/Z position and scale.
+- Exactly two daughter probes (optical imaging and dust/particle science), each with independent visibility, X/Y/Z position and scale.
 - Formation radius, inclination, dispersion, deployment progress, and animation speed.
 - Agantuk displayed length, width, depth, spin rate, and colour.
 - Scenario values: relative encounter speed, closest approach, months to perihelion, and launch-window duration.
