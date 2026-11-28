@@ -2,14 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#050914"/>
 <title>AGANTUK — Adjustable 3D Mission Architecture</title>
-<meta name="description" content="Fully adjustable 3D concept model for India's mothership and international Agantuk daughtercraft fleet."/>
+<meta name="description" content="Fully adjustable 3D concept model for India's mothership and two-probe Agantuk mission architecture."/>
 <link rel="stylesheet" href="./assets/css/app.css"/><link rel="icon" href="data:,"/>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
 </head><body><div class="app">
 <header><div class="brand"><div class="mark">A</div><div><h1>AGANTUK / INTERCEPT ARCHITECTURE</h1><p>ADJUSTABLE 3D MISSION WORKBENCH · CONCEPT v0.2</p></div></div>
 <div class="head-right"><div class="status"><span class="dot"></span> LIVE MODEL · SCHEMATIC / NOT FLIGHT VALIDATED</div><button class="btn ghost" id="resetAll">Reset</button><button class="btn" id="exportConfig">Export JSON</button><button class="btn" id="importConfig">Import JSON</button><button class="btn primary" id="savePreset">Save in browser</button><input id="fileInput" class="file-input" type="file" accept=".json,application/json"/></div></header>
 <main><section id="stage" aria-label="Adjustable 3D mission scene">
-<div class="scene-title"><div class="eyebrow">MISSION CONCEPT / INTERACTIVE DIGITAL TWIN</div><h2>One mothership.<br/>A configurable science fleet.</h2><p>Move, scale, deploy and inspect every vehicle. Drag to orbit, scroll to zoom, and configure each component.</p></div>
+<div class="scene-title"><div class="eyebrow">MISSION CONCEPT / INTERACTIVE DIGITAL TWIN</div><h2>One mothership.<br/>Two coordinated science probes.</h2><p>Move, scale, deploy and inspect every vehicle. Drag to orbit, scroll to zoom, and configure each component.</p></div>
 <div class="hud"><span class="chip" id="hudShips">FLEET: 7 VEHICLES</span><span class="chip" id="hudPhase">DEPLOYMENT: 100%</span><span class="chip" id="hudSpeed">RELATIVE SPEED: 60 KM/S</span></div>
 <div class="scene-actions"><button class="btn" id="pauseSim">Pause motion</button><button class="btn" id="fitView">Fit fleet</button><button class="btn" id="screenshot">Save PNG</button></div>
 <div class="legend"><span><i class="swatch" style="background:#ffbd59"></i>India mothership</span><span><i class="swatch" style="background:#55d9ff"></i>Partner daughtercraft</span><span><i class="swatch" style="background:#c59aff"></i>Agantuk</span><span><i class="swatch" style="background:#72dfb1"></i>Links</span></div>
