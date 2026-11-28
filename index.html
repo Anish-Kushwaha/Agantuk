@@ -1,129 +1,20 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>AGANTUK — International Interstellar Intercept | 3D Mission Concept</title>
-<meta name="description" content="Interactive 3D concept visualisation for India's mothership and international daughtercraft intercept architecture."/>
-<style>
-:root{color-scheme:dark;--bg:#050a12;--panel:#0b1422;--line:#22344b;--muted:#93a6bc;--text:#ecf4ff;--gold:#ffbd59;--cyan:#55d9ff;--violet:#b28bff;--green:#72dfb1}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{overflow:hidden}.app{height:100%;display:grid;grid-template-rows:auto 1fr auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#08111d,#0b1626)}
-.brand{display:flex;gap:12px;align-items:center}.mark{width:36px;height:36px;border:1px solid #a8752b;border-radius:11px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:19px}.brand h1{font-size:15px;letter-spacing:.16em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em}
-.status{display:flex;gap:9px;align-items:center;color:#c9d8e9;font-size:11px;letter-spacing:.08em}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px}
-#stage{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 50%,#101e30 0%,#080f1b 50%,#050a12 100%);overflow:hidden}canvas{display:block;width:100%;height:100%}
-.overlay{position:absolute;pointer-events:none;top:18px;left:20px;max-width:390px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;font-weight:800}.overlay h2{font-size:25px;line-height:1.05;margin:7px 0 8px;letter-spacing:-.04em}.overlay p{color:#a8bad0;max-width:360px;margin:0;font-size:12px}
-.legend{position:absolute;bottom:16px;left:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:#b8c9dd;background:#07111dc9;padding:10px 12px;border:1px solid #263b53;border-radius:10px}.swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.controls{position:absolute;right:14px;top:14px;display:flex;gap:7px}.controls button,.panel button{background:#14243a;border:1px solid #304862;color:#e8f2ff;padding:8px 10px;border-radius:8px;font-size:11px;cursor:pointer}.controls button:hover,.panel button:hover{border-color:var(--gold)}
-.panel{background:linear-gradient(180deg,#0b1422,#08111d);border-left:1px solid var(--line);padding:16px;overflow:auto}.panel h3{margin:0 0 12px;font-size:12px;letter-spacing:.16em;color:var(--gold)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:17px}.kpi{border:1px solid #263a52;background:#0d1b2b;padding:10px;border-radius:10px}.kpi strong{display:block;font-size:19px;letter-spacing:-.04em}.kpi span{color:var(--muted);font-size:10px}
-.section{border-top:1px solid var(--line);padding:13px 0}.section h4{margin:0 0 8px;font-size:11px;color:#dce9f7;letter-spacing:.1em;text-transform:uppercase}
-.country{display:grid;grid-template-columns:26px 1fr auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #192b40}.flag{font-size:17px}.country b{display:block;font-size:11px}.country small{display:block;color:#8fa4bb;font-size:10px}.tag{font-size:9px;padding:3px 6px;border:1px solid #344d68;border-radius:6px;color:#b7c9df}
-.daughter-toggle{display:flex;align-items:center;gap:7px;margin:8px 0;color:#c0d0e1;font-size:11px}.daughter-toggle input{accent-color:var(--gold)}
-.detail{font-size:11px;color:#9eb2c9;line-height:1.5}.detail strong{color:#ecf4ff}
-.callout{border:1px solid #725324;background:#241b10;border-radius:9px;padding:10px;margin-top:10px;color:#f5d49e;font-size:10px}
-footer{border-top:1px solid var(--line);padding:9px 16px;display:flex;align-items:center;justify-content:space-between;color:#8399b2;font-size:10px;gap:12px}
-footer b{color:#dce8f6;font-weight:600}
-@media(max-width:850px){body{overflow:auto}.app{min-height:100%;height:auto;grid-template-rows:auto 68vh auto}.app main{grid-template-columns:1fr;grid-template-rows:60vh auto}main{display:block}#stage{height:60vh}.panel{border-left:0;border-top:1px solid var(--line)}footer{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
-<body>
-<div class="app">
-<header><div class="brand"><div class="mark">A</div><div><h1>AGANTUK / INTERCEPT ARCHITECTURE</h1><p>INTERNATIONAL SCIENCE FLYBY · CONCEPT VISUALISATION v0.1</p></div></div><div class="status"><span class="dot"></span> CONCEPT STUDY <span>·</span> NOT FLIGHT VALIDATED</div></header>
-<main>
-<section id="stage" aria-label="Interactive 3D mission scene">
-<div class="overlay"><div class="eyebrow">MISSION CONCEPT / 01</div><h2>One mothership.<br/>A coordinated science swarm.</h2><p>India leads the carrier spacecraft and mission command. Partner-contributed daughtercraft separate before encounter to observe Agantuk from multiple geometries.</p></div>
-<div class="controls"><button id="reset">Reset view</button><button id="labels">Hide labels</button><button id="auto">Pause rotation</button></div>
-<div class="legend"><span><i class="swatch" style="background:#ffbd59"></i>Indian mothership</span><span><i class="swatch" style="background:#55d9ff"></i>Partner daughtercraft</span><span><i class="swatch" style="background:#d5a7ff"></i>Agantuk</span><span><i class="swatch" style="background:#72dfb1"></i>Science / comms links</span></div>
-</section>
-<aside class="panel">
-<h3>MISSION SNAPSHOT</h3>
-<div class="kpis"><div class="kpi"><strong>1 + N</strong><span>Carrier + daughtercraft</span></div><div class="kpi"><strong>60 km/s</strong><span>Briefing encounter speed</span></div><div class="kpi"><strong>1,500 kg</strong><span>Briefing spacecraft cap*</span></div><div class="kpi"><strong>10 mo</strong><span>Launch-window constraint</span></div></div>
-<div class="section"><h4>Proposed partner architecture</h4>
-<div class="country"><span class="flag">🇮🇳</span><div><b>India · ISRO</b><small>Mothership, propulsion, navigation, mission command</small></div><span class="tag">LEAD</span></div>
-<div class="country"><span class="flag">🇺🇸</span><div><b>United States · NASA</b><small>Deep-space communications / science payload contribution</small></div><span class="tag">PROPOSED</span></div>
-<div class="country"><span class="flag">🇯🇵</span><div><b>Japan · JAXA</b><small>Small-body imaging / navigation daughtercraft</small></div><span class="tag">PROPOSED</span></div>
-<div class="country"><span class="flag">🇪🇺</span><div><b>Europe · ESA / DLR / CNES</b><small>Instrument package / autonomy / optical science</small></div><span class="tag">PROPOSED</span></div>
-<div class="country"><span class="flag">🇨🇦</span><div><b>Canada · CSA</b><small>Robotics / deployer / precision mechanisms</small></div><span class="tag">PROPOSED</span></div>
-<div class="country"><span class="flag">🇰🇷</span><div><b>South Korea · KASA</b><small>Compact avionics / navigation sensor contribution</small></div><span class="tag">PROPOSED</span></div>
-<div class="country"><span class="flag">🇦🇪</span><div><b>UAE · UAESA / MBRSC</b><small>Science operations / small spacecraft contribution</small></div><span class="tag">PROPOSED</span></div>
-<p class="detail">Partner list is a capability-based invitation concept, not confirmed participation. Agencies and contributions require formal negotiation, interface agreements and independent feasibility review.</p>
-</div>
-<div class="section"><h4>Explore the formation</h4>
-<label class="daughter-toggle"><input type="checkbox" id="showUSA" checked/> NASA daughtercraft</label>
-<label class="daughter-toggle"><input type="checkbox" id="showJAXA" checked/> JAXA daughtercraft</label>
-<label class="daughter-toggle"><input type="checkbox" id="showESA" checked/> ESA / DLR daughtercraft</label>
-<label class="daughter-toggle"><input type="checkbox" id="showCSA" checked/> CSA daughtercraft</label>
-<label class="daughter-toggle"><input type="checkbox" id="showKASA" checked/> KASA daughtercraft</label>
-<label class="daughter-toggle"><input type="checkbox" id="showUAE" checked/> UAESA daughtercraft</label>
-</div>
-<div class="section"><h4>Concept sequence</h4><p class="detail"><strong>1 · Cruise:</strong> mothership navigates and relays telemetry.<br/><strong>2 · Deployment:</strong> daughtercraft release on tailored trajectories before the encounter.<br/><strong>3 · Distributed flyby:</strong> each craft samples a different viewing angle / time offset.<br/><strong>4 · Relay:</strong> daughtercraft forward selected data to the carrier or Earth, subject to link geometry.<br/><strong>5 · Downlink:</strong> mothership prioritises compressed high-value science data.</p></div>
-<div class="callout"><strong>Engineering gate:</strong> daughtercraft count, masses, separation velocities, dispersion, navigation, timing, communications and the combined LVM3 launch-energy requirement are not yet closed. Do not assume the entire architecture fits the 1,500 kg cap.</div>
-</aside>
-</main>
-<footer><span><b>AGANTUK</b> · India's proposed international interstellar intercept architecture</span><span>*The briefing's 1,500 kg limit applies to the spacecraft. Whether it includes daughtercraft and deployment hardware must be confirmed.</span></footer>
-</div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
-const stage=document.querySelector('#stage');
-const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x050a12,0.006);
-const camera=new THREE.PerspectiveCamera(48,stage.clientWidth/stage.clientHeight,0.1,1500);camera.position.set(0,23,72);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=28;controls.maxDistance=150;
-scene.add(new THREE.AmbientLight(0x8ca9cc,1.25));
-const key=new THREE.PointLight(0xffd59b,180,500);key.position.set(-35,25,35);scene.add(key);
-const fill=new THREE.PointLight(0x438dcc,90,400);fill.position.set(30,-20,-30);scene.add(fill);
-// Star field
-const starGeo=new THREE.BufferGeometry(),starN=1800,positions=new Float32Array(starN*3);
-for(let i=0;i<starN;i++){positions[i*3]=(Math.random()-.5)*500;positions[i*3+1]=(Math.random()-.5)*300;positions[i*3+2]=(Math.random()-.5)*500}
-starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9db6d2,size:.42,transparent:true,opacity:.8}));scene.add(stars);
-// Agantuk body: elongated tumbling interstellar object, shape deliberately illustrative.
-const targetGroup=new THREE.Group();scene.add(targetGroup);targetGroup.position.set(0,0,0);
-const targetGeo=new THREE.IcosahedronGeometry(3.3,2);const p=targetGeo.attributes.position;
-for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const noise=1+.12*Math.sin(x*4+y*3+z*5);p.setXYZ(i,x*noise*1.45,y*noise*.58,z*noise*.68)}targetGeo.computeVertexNormals();
-const target=new THREE.Mesh(targetGeo,new THREE.MeshStandardMaterial({color:0x997ca9,roughness:.95,metalness:.12,emissive:0x25102d}));targetGroup.add(target);
-const halo=new THREE.Mesh(new THREE.SphereGeometry(4.8,32,32),new THREE.MeshBasicMaterial({color:0xb28bff,transparent:true,opacity:.07,side:THREE.BackSide}));targetGroup.add(halo);
-// Mothership with gold bus, panels, antenna
-function craft(color=0xffbd59,scale=1){
- const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color,metalness:.65,roughness:.35,emissive:color,emissiveIntensity:.12});
- const bus=new THREE.Mesh(new THREE.BoxGeometry(2.8,1.7,3.5),mat);g.add(bus);
- const panelMat=new THREE.MeshStandardMaterial({color:0x285d91,metalness:.55,roughness:.4,emissive:0x102c55});
- for(const s of [-1,1]){const panel=new THREE.Mesh(new THREE.BoxGeometry(5.8,.12,2.8),panelMat);panel.position.set(s*4.2,0,0);g.add(panel);const grid=new THREE.GridHelper(5.6,6,0x62b9ed,0x244b70);grid.rotation.x=Math.PI/2;grid.position.set(s*4.2,.08,0);g.add(grid)}
- const dish=new THREE.Mesh(new THREE.ConeGeometry(.85,.42,24),new THREE.MeshStandardMaterial({color:0xdde6ef,metalness:.8,roughness:.25}));dish.position.set(0,1.25,-1.5);dish.rotation.x=Math.PI;g.add(dish);
- const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.5,8),mat);antenna.position.set(0,2,1.2);g.add(antenna);
- g.scale.setScalar(scale);return g
-}
-const mothership=craft();mothership.position.set(-17,4,15);mothership.rotation.y=-.35;scene.add(mothership);
-// Small child spacecraft with differing geometry
-function daughter(color){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.OctahedronGeometry(1.15,0),new THREE.MeshStandardMaterial({color,metalness:.5,roughness:.3,emissive:color,emissiveIntensity:.14}));g.add(body);const wing=new THREE.Mesh(new THREE.BoxGeometry(4.6,.08,1.2),new THREE.MeshStandardMaterial({color:0x246c98,metalness:.6,roughness:.4}));g.add(wing);const dish=new THREE.Mesh(new THREE.TorusGeometry(.48,.07,8,20),new THREE.MeshStandardMaterial({color:0xbdefff,metalness:.8,roughness:.2}));dish.position.set(0,.85,-.3);g.add(dish);return g}
-const partners=[
-{id:'USA',name:'NASA',p:[-6,12,10],color:0x55d9ff,phase:0},
-{id:'JAXA',name:'JAXA',p:[8,9,5],color:0x5caeff,phase:1},
-{id:'ESA',name:'ESA / DLR',p:[15,-5,0],color:0x9b8cff,phase:2},
-{id:'CSA',name:'CSA',p:[5,-12,-9],color:0x69e0cf,phase:3},
-{id:'KASA',name:'KASA',p:[-11,-9,-12],color:0x8edbff,phase:4},
-{id:'UAE',name:'UAESA',p:[-22,0,-2],color:0xffa85d,phase:5}
-];
-const objects={};const links=[];
-for(const d of partners){const g=daughter(d.color);g.position.set(...d.p);scene.add(g);objects[d.id]=g;const points=[mothership.position.clone(),g.position.clone()];const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0x72dfb1,transparent:true,opacity:.42}));scene.add(line);links.push({id:d.id,line})}
-// dotted conceptual approach path
-const pathPts=[];for(let i=0;i<=120;i++){const t=i/120;pathPts.push(new THREE.Vector3(-48+96*t,5*Math.sin(t*Math.PI*2),-24+48*t))}
-const path=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pathPts),new THREE.LineDashedMaterial({color:0xb28bff,dashSize:1.4,gapSize:.9,transparent:true,opacity:.55}));path.computeLineDistances();scene.add(path);
-// target label sprite
-function label(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.font='bold 42px sans-serif';x.fillStyle=color;x.fillText(text,12,76);const tex=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sp.scale.set(12,3,1);return sp}
-const labels=[label('AGANTUK','#e7d4ff'),label('INDIA · MOTHERSHIP','#ffcf78')];labels[0].position.set(0,6,0);labels[1].position.set(-17,8,15);scene.add(...labels);
-partners.forEach(d=>{const l=label(d.name,'#9feaff');l.scale.set(7,1.7,1);l.position.set(d.p[0],d.p[1]+3,d.p[2]);scene.add(l);d.label=l});
-let showLabels=true,rotate=true;
-const mapping={USA:'showUSA',JAXA:'showJAXA',ESA:'showESA',CSA:'showCSA',KASA:'showKASA',UAE:'showUAE'};
-for(const [id,input] of Object.entries(mapping)){document.getElementById(input).addEventListener('change',e=>{objects[id].visible=e.target.checked;links.find(x=>x.id===id).line.visible=e.target.checked;partners.find(x=>x.id===id).label.visible=e.target.checked})}
-document.getElementById('labels').onclick=()=>{showLabels=!showLabels;labels.forEach(x=>x.visible=showLabels);partners.forEach(x=>x.label.visible=showLabels&&objects[x.id].visible);document.getElementById('labels').textContent=showLabels?'Hide labels':'Show labels'};
-document.getElementById('auto').onclick=()=>{rotate=!rotate;document.getElementById('auto').textContent=rotate?'Pause rotation':'Resume rotation'};
-document.getElementById('reset').onclick=()=>{camera.position.set(0,23,72);controls.target.set(0,0,0);controls.update()};
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(rotate){targetGroup.rotation.y=t*.23;targetGroup.rotation.z=Math.sin(t*.17)*.18;mothership.rotation.y=-.35+Math.sin(t*.12)*.06;partners.forEach(d=>{const o=objects[d.id];o.rotation.y=t*.25+d.phase;o.position.y=d.p[1]+Math.sin(t*.7+d.phase)*.45})}controls.update();renderer.render(scene,camera)}animate();
-new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}).observe(stage);
-</script>
-</body></html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#050914"/>
+<title>AGANTUK — Adjustable 3D Mission Architecture</title>
+<meta name="description" content="Fully adjustable 3D concept model for India's mothership and international Agantuk daughtercraft fleet."/>
+<link rel="stylesheet" href="./assets/css/app.css"/><link rel="icon" href="data:,"/>
+</head><body><div class="app">
+<header><div class="brand"><div class="mark">A</div><div><h1>AGANTUK / INTERCEPT ARCHITECTURE</h1><p>ADJUSTABLE 3D MISSION WORKBENCH · CONCEPT v0.2</p></div></div>
+<div class="head-right"><div class="status"><span class="dot"></span> LIVE MODEL · SCHEMATIC / NOT FLIGHT VALIDATED</div><button class="btn ghost" id="resetAll">Reset</button><button class="btn" id="exportConfig">Export JSON</button><button class="btn" id="importConfig">Import JSON</button><button class="btn primary" id="savePreset">Save in browser</button><input id="fileInput" class="file-input" type="file" accept=".json,application/json"/></div></header>
+<main><section id="stage" aria-label="Adjustable 3D mission scene">
+<div class="scene-title"><div class="eyebrow">MISSION CONCEPT / INTERACTIVE DIGITAL TWIN</div><h2>One mothership.<br/>A configurable science fleet.</h2><p>Move, scale, deploy and inspect every vehicle. Drag to orbit, scroll to zoom, and configure each component.</p></div>
+<div class="hud"><span class="chip" id="hudShips">FLEET: 7 VEHICLES</span><span class="chip" id="hudPhase">DEPLOYMENT: 100%</span><span class="chip" id="hudSpeed">RELATIVE SPEED: 60 KM/S</span></div>
+<div class="scene-actions"><button class="btn" id="pauseSim">Pause motion</button><button class="btn" id="fitView">Fit fleet</button><button class="btn" id="screenshot">Save PNG</button></div>
+<div class="legend"><span><i class="swatch" style="background:#ffbd59"></i>India mothership</span><span><i class="swatch" style="background:#55d9ff"></i>Partner daughtercraft</span><span><i class="swatch" style="background:#c59aff"></i>Agantuk</span><span><i class="swatch" style="background:#72dfb1"></i>Links</span></div>
+<div class="hint">DRAG · ORBIT &nbsp; SCROLL · ZOOM &nbsp; RIGHT-DRAG · PAN</div></section>
+<aside class="panel"><div class="panel-head"><h3>MISSION CONFIGURATION</h3><p>Controls update the 3D scene immediately.</p></div>
+<nav class="tabs" aria-label="Configuration sections"><button class="tab active" data-tab="formation">Formation</button><button class="tab" data-tab="fleet">Fleet</button><button class="tab" data-tab="target">Target</button><button class="tab" data-tab="view">View</button><button class="tab" data-tab="mission">Mission</button></nav>
+<div id="panelContent" class="panel-content"></div></aside></main>
+<footer><span><strong>AGANTUK</strong> · India-led international interstellar intercept architecture</span><span>Positions and paths are schematic until orbit determination and trajectory design are complete.</span></footer>
+</div><script type="module" src="./assets/js/scene.js"></script></body></html>
